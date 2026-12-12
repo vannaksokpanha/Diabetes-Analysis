@@ -1,21 +1,6 @@
 # Diabetes Analysis
 
-Data cleaning, exploratory data analysis (EDA), and visualization project on diabetes data.
-
-## Project Structure
-
-```text
-Diabetes-Analysis/
-├── data/
-│   ├── raw/                     # Original immutable dataset (diabetes_data.csv)
-│   └── processed/               # Cleaned dataset ready for analysis & visualization
-├── notebooks/
-│   ├── 01 eda.ipynb             # Initial exploratory data analysis
-│   ├── 02 data_cleaning.ipynb   # Data cleaning & preprocessing
-│   └── PowerBI Chart/           # Power BI charts / assets
-├── report/                      # Reports & exported figures
-└── requirements.txt             # Python dependencies
-```
+Data cleaning, exploratory data analysis (EDA), and visualization project on diabetes data
 
 ## Setup
 
