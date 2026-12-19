@@ -1,0 +1,37 @@
+table Dim_Symptom
+	lineageTag: 7ebffbd6-31a1-495b-aba0-1a41686ad2dc
+
+	column SymptomKey
+		isHidden
+		formatString: 0
+		lineageTag: a86949fe-9e5b-4f25-a338-2950ddfb20b8
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: [SymptomKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column SymptomName
+		lineageTag: 99d89bfd-6f2e-476c-9929-83633d192c64
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [SymptomName]
+		sortByColumn: SymptomKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShortName
+		lineageTag: 2115924e-1571-4c6f-8da6-9ec2f54d65cc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ShortName]
+		sortByColumn: SymptomKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Symptom = calculated
+		mode: import
+		source = DATATABLE("SymptomKey", INTEGER, "SymptomName", STRING, "ShortName", STRING, { { 1, "Frequent Urination", "Freq. Urination" }, { 2, "Excessive Thirst", "Excessive Thirst" }, { 3, "Tingling Hands/Feet", "Tingling Hands/Feet" }, { 4, "Unexplained Weight Loss", "Weight Loss" }, { 5, "Slow-Healing Sores", "Slow-Healing Sores" }, { 6, "Blurred Vision", "Blurred Vision" } })
+
+	annotation PBI_Id = d516b6e5433848e09fe0d81f9ba9d18c
+

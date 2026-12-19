@@ -1,0 +1,116 @@
+cultureInfo en-US
+
+	linguisticMetadata =
+			{
+			  "Version": "2.0.0",
+			  "Language": "en-US",
+			  "Entities": {
+			    "dim_lab_panel.panel": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Dim_Lab_Panel",
+			          "ConceptualProperty": "Panel"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Panel": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "page2_measures.p2_healthy_lab_avg": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Page2_Measures",
+			          "ConceptualProperty": "P2 Healthy Lab Avg"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Healthy Avg": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "page2_measures.p2_diabetic_lab_avg": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Page2_Measures",
+			          "ConceptualProperty": "P2 Diabetic Lab Avg"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Diabetic Avg": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "page2_measures.p2_lab_gap": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "Page2_Measures",
+			          "ConceptualProperty": "P2 Lab Gap"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Gap": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    },
+			    "diabetes_cleaned.age_group": {
+			      "Definition": {
+			        "Binding": {
+			          "ConceptualEntity": "diabetes_cleaned",
+			          "ConceptualProperty": "Age_Group"
+			        }
+			      },
+			      "State": "Generated",
+			      "Terms": [
+			        {
+			          "Age Group": {
+			            "State": "Suggested",
+			            "Source": {
+			              "Type": "External",
+			              "Agent": "PowerBI.VisualColumnRename"
+			            },
+			            "Weight": 0.9
+			          }
+			        }
+			      ]
+			    }
+			  }
+			}
+		contentType: json
+

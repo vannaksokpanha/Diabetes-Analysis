@@ -1,0 +1,600 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+    "name":  "0db4e8d194029da5aa34",
+    "position":  {
+                     "x":  360,
+                     "y":  674,
+                     "z":  32,
+                     "height":  360,
+                     "width":  760,
+                     "tabOrder":  9000
+                 },
+    "visual":  {
+                   "visualType":  "pivotTable",
+                   "query":  {
+                                 "queryState":  {
+                                                    "Columns":  {
+                                                                    "projections":  [
+                                                                                        {
+                                                                                            "field":  {
+                                                                                                          "Column":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "Dim_Symptom_Col"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "ColSymptom"
+                                                                                                                     }
+                                                                                                      },
+                                                                                            "queryRef":  "Dim_Symptom_Col.ColSymptom",
+                                                                                            "nativeQueryRef":  "ColSymptom",
+                                                                                            "active":  true
+                                                                                        }
+                                                                                    ]
+                                                                },
+                                                    "Rows":  {
+                                                                 "projections":  [
+                                                                                     {
+                                                                                         "field":  {
+                                                                                                       "Column":  {
+                                                                                                                      "Expression":  {
+                                                                                                                                         "SourceRef":  {
+                                                                                                                                                           "Entity":  "Dim_Symptom"
+                                                                                                                                                       }
+                                                                                                                                     },
+                                                                                                                      "Property":  "ShortName"
+                                                                                                                  }
+                                                                                                   },
+                                                                                         "queryRef":  "Dim_Symptom.ShortName",
+                                                                                         "nativeQueryRef":  "ShortName",
+                                                                                         "active":  true,
+                                                                                         "displayName":  "Symptom"
+                                                                                     }
+                                                                                 ]
+                                                             },
+                                                    "Values":  {
+                                                                   "projections":  [
+                                                                                       {
+                                                                                           "field":  {
+                                                                                                         "Measure":  {
+                                                                                                                         "Expression":  {
+                                                                                                                                            "SourceRef":  {
+                                                                                                                                                              "Entity":  "Page4_Measures"
+                                                                                                                                                          }
+                                                                                                                                        },
+                                                                                                                         "Property":  "Symptom Co-occurrence %"
+                                                                                                                     }
+                                                                                                     },
+                                                                                           "queryRef":  "Page4_Measures.Symptom Co-occurrence %",
+                                                                                           "nativeQueryRef":  "Symptom Co-occurrence %"
+                                                                                       }
+                                                                                   ]
+                                                               }
+                                                }
+                             },
+                   "objects":  {
+                                   "subTotals":  [
+                                                     {
+                                                         "properties":  {
+                                                                            "columnSubtotals":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "false"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                            "rowSubtotals":  {
+                                                                                                 "expr":  {
+                                                                                                              "Literal":  {
+                                                                                                                              "Value":  "false"
+                                                                                                                          }
+                                                                                                          }
+                                                                                             }
+                                                                        }
+                                                     }
+                                                 ],
+                                   "values":  [
+                                                  {
+                                                      "properties":  {
+                                                                         "backColor":  {
+                                                                                           "solid":  {
+                                                                                                         "color":  {
+                                                                                                                       "expr":  {
+                                                                                                                                    "FillRule":  {
+                                                                                                                                                     "Input":  {
+                                                                                                                                                                   "Measure":  {
+                                                                                                                                                                                   "Expression":  {
+                                                                                                                                                                                                      "SourceRef":  {
+                                                                                                                                                                                                                        "Entity":  "Page4_Measures"
+                                                                                                                                                                                                                    }
+                                                                                                                                                                                                  },
+                                                                                                                                                                                   "Property":  "Symptom Co-occurrence %"
+                                                                                                                                                                               }
+                                                                                                                                                               },
+                                                                                                                                                     "FillRule":  {
+                                                                                                                                                                      "linearGradient2":  {
+                                                                                                                                                                                              "min":  {
+                                                                                                                                                                                                          "color":  {
+                                                                                                                                                                                                                        "Literal":  {
+                                                                                                                                                                                                                                        "Value":  "\u0027#F1F5F9\u0027"
+                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                    }
+                                                                                                                                                                                                      },
+                                                                                                                                                                                              "max":  {
+                                                                                                                                                                                                          "color":  {
+                                                                                                                                                                                                                        "Literal":  {
+                                                                                                                                                                                                                                        "Value":  "\u0027#245B86\u0027"
+                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                    }
+                                                                                                                                                                                                      },
+                                                                                                                                                                                              "nullColoringStrategy":  {
+                                                                                                                                                                                                                           "strategy":  {
+                                                                                                                                                                                                                                            "Literal":  {
+                                                                                                                                                                                                                                                            "Value":  "\u0027noColor\u0027"
+                                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                       }
+                                                                                                                                                                                          }
+                                                                                                                                                                  }
+                                                                                                                                                 }
+                                                                                                                                }
+                                                                                                                   }
+                                                                                                     }
+                                                                                       }
+                                                                     },
+                                                      "selector":  {
+                                                                       "data":  [
+                                                                                    {
+                                                                                        "dataViewWildcard":  {
+                                                                                                                 "matchingOption":  1
+                                                                                                             }
+                                                                                    }
+                                                                                ],
+                                                                       "metadata":  "Page4_Measures.Symptom Co-occurrence %"
+                                                                   }
+                                                  }
+                                              ],
+                                   "columnHeaders":  [
+                                                         {
+                                                             "properties":  {
+                                                                                "bold":  {
+                                                                                             "expr":  {
+                                                                                                          "Literal":  {
+                                                                                                                          "Value":  "true"
+                                                                                                                      }
+                                                                                                      }
+                                                                                         },
+                                                                                "fontSize":  {
+                                                                                                 "expr":  {
+                                                                                                              "Literal":  {
+                                                                                                                              "Value":  "9.5D"
+                                                                                                                          }
+                                                                                                          }
+                                                                                             },
+                                                                                "fontFamily":  {
+                                                                                                   "expr":  {
+                                                                                                                "Literal":  {
+                                                                                                                                "Value":  "\u0027Segoe UI\u0027"
+                                                                                                                            }
+                                                                                                            }
+                                                                                               },
+                                                                                "backColor":  {
+                                                                                                  "solid":  {
+                                                                                                                "color":  {
+                                                                                                                              "expr":  {
+                                                                                                                                           "Literal":  {
+                                                                                                                                                           "Value":  "\u0027#F8FAFC\u0027"
+                                                                                                                                                       }
+                                                                                                                                       }
+                                                                                                                          }
+                                                                                                            }
+                                                                                              },
+                                                                                "fontColor":  {
+                                                                                                  "solid":  {
+                                                                                                                "color":  {
+                                                                                                                              "expr":  {
+                                                                                                                                           "Literal":  {
+                                                                                                                                                           "Value":  "\u0027#142B49\u0027"
+                                                                                                                                                       }
+                                                                                                                                       }
+                                                                                                                          }
+                                                                                                            }
+                                                                                              }
+                                                                            }
+                                                         }
+                                                     ],
+                                   "rowHeaders":  [
+                                                      {
+                                                          "properties":  {
+                                                                             "bold":  {
+                                                                                          "expr":  {
+                                                                                                       "Literal":  {
+                                                                                                                       "Value":  "true"
+                                                                                                                   }
+                                                                                                   }
+                                                                                      },
+                                                                             "fontSize":  {
+                                                                                              "expr":  {
+                                                                                                           "Literal":  {
+                                                                                                                           "Value":  "9.5D"
+                                                                                                                       }
+                                                                                                       }
+                                                                                          },
+                                                                             "fontFamily":  {
+                                                                                                "expr":  {
+                                                                                                             "Literal":  {
+                                                                                                                             "Value":  "\u0027Segoe UI\u0027"
+                                                                                                                         }
+                                                                                                         }
+                                                                                            },
+                                                                             "backColor":  {
+                                                                                               "solid":  {
+                                                                                                             "color":  {
+                                                                                                                           "expr":  {
+                                                                                                                                        "Literal":  {
+                                                                                                                                                        "Value":  "\u0027#F8FAFC\u0027"
+                                                                                                                                                    }
+                                                                                                                                    }
+                                                                                                                       }
+                                                                                                         }
+                                                                                           },
+                                                                             "fontColor":  {
+                                                                                               "solid":  {
+                                                                                                             "color":  {
+                                                                                                                           "expr":  {
+                                                                                                                                        "Literal":  {
+                                                                                                                                                        "Value":  "\u0027#142B49\u0027"
+                                                                                                                                                    }
+                                                                                                                                    }
+                                                                                                                       }
+                                                                                                         }
+                                                                                           }
+                                                                         }
+                                                      }
+                                                  ],
+                                   "grid":  [
+                                                {
+                                                    "properties":  {
+                                                                       "gridHorizontalColor":  {
+                                                                                                   "solid":  {
+                                                                                                                 "color":  {
+                                                                                                                               "expr":  {
+                                                                                                                                            "Literal":  {
+                                                                                                                                                            "Value":  "\u0027#FFFFFF\u0027"
+                                                                                                                                                        }
+                                                                                                                                        }
+                                                                                                                           }
+                                                                                                             }
+                                                                                               },
+                                                                       "gridVerticalColor":  {
+                                                                                                 "solid":  {
+                                                                                                               "color":  {
+                                                                                                                             "expr":  {
+                                                                                                                                          "Literal":  {
+                                                                                                                                                          "Value":  "\u0027#FFFFFF\u0027"
+                                                                                                                                                      }
+                                                                                                                                      }
+                                                                                                                         }
+                                                                                                           }
+                                                                                             },
+                                                                       "gridHorizontalWeight":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "2D"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                       "gridHorizontal":  {
+                                                                                              "expr":  {
+                                                                                                           "Literal":  {
+                                                                                                                           "Value":  "true"
+                                                                                                                       }
+                                                                                                       }
+                                                                                          },
+                                                                       "outlineWeight":  {
+                                                                                             "expr":  {
+                                                                                                          "Literal":  {
+                                                                                                                          "Value":  "1D"
+                                                                                                                      }
+                                                                                                      }
+                                                                                         },
+                                                                       "gridVertical":  {
+                                                                                            "expr":  {
+                                                                                                         "Literal":  {
+                                                                                                                         "Value":  "true"
+                                                                                                                     }
+                                                                                                     }
+                                                                                        },
+                                                                       "outlineColor":  {
+                                                                                            "solid":  {
+                                                                                                          "color":  {
+                                                                                                                        "expr":  {
+                                                                                                                                     "Literal":  {
+                                                                                                                                                     "Value":  "\u0027#DCE4EE\u0027"
+                                                                                                                                                 }
+                                                                                                                                 }
+                                                                                                                    }
+                                                                                                      }
+                                                                                        },
+                                                                       "gridVerticalWeight":  {
+                                                                                                  "expr":  {
+                                                                                                               "Literal":  {
+                                                                                                                               "Value":  "2D"
+                                                                                                                           }
+                                                                                                           }
+                                                                                              }
+                                                                   }
+                                                }
+                                            ]
+                               },
+                   "visualContainerObjects":  {
+                                                  "dropShadow":  [
+                                                                     {
+                                                                         "properties":  {
+                                                                                            "color":  {
+                                                                                                          "solid":  {
+                                                                                                                        "color":  {
+                                                                                                                                      "expr":  {
+                                                                                                                                                   "Literal":  {
+                                                                                                                                                                   "Value":  "\u0027#0F172A\u0027"
+                                                                                                                                                               }
+                                                                                                                                               }
+                                                                                                                                  }
+                                                                                                                    }
+                                                                                                      },
+                                                                                            "preset":  {
+                                                                                                           "expr":  {
+                                                                                                                        "Literal":  {
+                                                                                                                                        "Value":  "\u0027Custom\u0027"
+                                                                                                                                    }
+                                                                                                                    }
+                                                                                                       },
+                                                                                            "show":  {
+                                                                                                         "expr":  {
+                                                                                                                      "Literal":  {
+                                                                                                                                      "Value":  "true"
+                                                                                                                                  }
+                                                                                                                  }
+                                                                                                     },
+                                                                                            "angle":  {
+                                                                                                          "expr":  {
+                                                                                                                       "Literal":  {
+                                                                                                                                       "Value":  "90D"
+                                                                                                                                   }
+                                                                                                                   }
+                                                                                                      },
+                                                                                            "shadowSpread":  {
+                                                                                                                 "expr":  {
+                                                                                                                              "Literal":  {
+                                                                                                                                              "Value":  "0D"
+                                                                                                                                          }
+                                                                                                                          }
+                                                                                                             },
+                                                                                            "shadowDistance":  {
+                                                                                                                   "expr":  {
+                                                                                                                                "Literal":  {
+                                                                                                                                                "Value":  "2D"
+                                                                                                                                            }
+                                                                                                                            }
+                                                                                                               },
+                                                                                            "transparency":  {
+                                                                                                                 "expr":  {
+                                                                                                                              "Literal":  {
+                                                                                                                                              "Value":  "90D"
+                                                                                                                                          }
+                                                                                                                          }
+                                                                                                             },
+                                                                                            "shadowBlur":  {
+                                                                                                               "expr":  {
+                                                                                                                            "Literal":  {
+                                                                                                                                            "Value":  "8D"
+                                                                                                                                        }
+                                                                                                                        }
+                                                                                                           }
+                                                                                        }
+                                                                     }
+                                                                 ],
+                                                  "padding":  [
+                                                                  {
+                                                                      "properties":  {
+                                                                                         "left":  {
+                                                                                                      "expr":  {
+                                                                                                                   "Literal":  {
+                                                                                                                                   "Value":  "14D"
+                                                                                                                               }
+                                                                                                               }
+                                                                                                  },
+                                                                                         "right":  {
+                                                                                                       "expr":  {
+                                                                                                                    "Literal":  {
+                                                                                                                                    "Value":  "16D"
+                                                                                                                                }
+                                                                                                                }
+                                                                                                   },
+                                                                                         "bottom":  {
+                                                                                                        "expr":  {
+                                                                                                                     "Literal":  {
+                                                                                                                                     "Value":  "10D"
+                                                                                                                                 }
+                                                                                                                 }
+                                                                                                    },
+                                                                                         "top":  {
+                                                                                                     "expr":  {
+                                                                                                                  "Literal":  {
+                                                                                                                                  "Value":  "10D"
+                                                                                                                              }
+                                                                                                              }
+                                                                                                 }
+                                                                                     }
+                                                                  }
+                                                              ],
+                                                  "title":  [
+                                                                {
+                                                                    "properties":  {
+                                                                                       "text":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "\u0027Symptoms That Appear Together\u0027"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "bold":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "true"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "fontColor":  {
+                                                                                                         "solid":  {
+                                                                                                                       "color":  {
+                                                                                                                                     "expr":  {
+                                                                                                                                                  "Literal":  {
+                                                                                                                                                                  "Value":  "\u0027#142B49\u0027"
+                                                                                                                                                              }
+                                                                                                                                              }
+                                                                                                                                 }
+                                                                                                                   }
+                                                                                                     },
+                                                                                       "show":  {
+                                                                                                    "expr":  {
+                                                                                                                 "Literal":  {
+                                                                                                                                 "Value":  "true"
+                                                                                                                             }
+                                                                                                             }
+                                                                                                },
+                                                                                       "fontFamily":  {
+                                                                                                          "expr":  {
+                                                                                                                       "Literal":  {
+                                                                                                                                       "Value":  "\u0027Segoe UI\u0027"
+                                                                                                                                   }
+                                                                                                                   }
+                                                                                                      },
+                                                                                       "fontSize":  {
+                                                                                                        "expr":  {
+                                                                                                                     "Literal":  {
+                                                                                                                                     "Value":  "25D"
+                                                                                                                                 }
+                                                                                                                 }
+                                                                                                    }
+                                                                                   }
+                                                                }
+                                                            ],
+                                                  "subTitle":  [
+                                                                   {
+                                                                       "properties":  {
+                                                                                          "fontSize":  {
+                                                                                                           "expr":  {
+                                                                                                                        "Literal":  {
+                                                                                                                                        "Value":  "16D"
+                                                                                                                                    }
+                                                                                                                    }
+                                                                                                       },
+                                                                                          "fontColor":  {
+                                                                                                            "solid":  {
+                                                                                                                          "color":  {
+                                                                                                                                        "expr":  {
+                                                                                                                                                     "Literal":  {
+                                                                                                                                                                     "Value":  "\u0027#64748B\u0027"
+                                                                                                                                                                 }
+                                                                                                                                                 }
+                                                                                                                                    }
+                                                                                                                      }
+                                                                                                        },
+                                                                                          "fontFamily":  {
+                                                                                                             "expr":  {
+                                                                                                                          "Literal":  {
+                                                                                                                                          "Value":  "\u0027Segoe UI\u0027"
+                                                                                                                                      }
+                                                                                                                      }
+                                                                                                         },
+                                                                                          "text":  {
+                                                                                                       "expr":  {
+                                                                                                                    "Literal":  {
+                                                                                                                                    "Value":  "\u0027Percent of patients reporting both symptoms (top pair: 3.9%, n = 74)\u0027"
+                                                                                                                                }
+                                                                                                                }
+                                                                                                   },
+                                                                                          "show":  {
+                                                                                                       "expr":  {
+                                                                                                                    "Literal":  {
+                                                                                                                                    "Value":  "true"
+                                                                                                                                }
+                                                                                                                }
+                                                                                                   }
+                                                                                      }
+                                                                   }
+                                                               ],
+                                                  "background":  [
+                                                                     {
+                                                                         "properties":  {
+                                                                                            "color":  {
+                                                                                                          "solid":  {
+                                                                                                                        "color":  {
+                                                                                                                                      "expr":  {
+                                                                                                                                                   "Literal":  {
+                                                                                                                                                                   "Value":  "\u0027#FFFFFF\u0027"
+                                                                                                                                                               }
+                                                                                                                                               }
+                                                                                                                                  }
+                                                                                                                    }
+                                                                                                      },
+                                                                                            "transparency":  {
+                                                                                                                 "expr":  {
+                                                                                                                              "Literal":  {
+                                                                                                                                              "Value":  "0D"
+                                                                                                                                          }
+                                                                                                                          }
+                                                                                                             },
+                                                                                            "show":  {
+                                                                                                         "expr":  {
+                                                                                                                      "Literal":  {
+                                                                                                                                      "Value":  "true"
+                                                                                                                                  }
+                                                                                                                  }
+                                                                                                     }
+                                                                                        }
+                                                                     }
+                                                                 ],
+                                                  "border":  [
+                                                                 {
+                                                                     "properties":  {
+                                                                                        "radius":  {
+                                                                                                       "expr":  {
+                                                                                                                    "Literal":  {
+                                                                                                                                    "Value":  "10D"
+                                                                                                                                }
+                                                                                                                }
+                                                                                                   },
+                                                                                        "color":  {
+                                                                                                      "solid":  {
+                                                                                                                    "color":  {
+                                                                                                                                  "expr":  {
+                                                                                                                                               "Literal":  {
+                                                                                                                                                               "Value":  "\u0027#DCE4EE\u0027"
+                                                                                                                                                           }
+                                                                                                                                           }
+                                                                                                                              }
+                                                                                                                }
+                                                                                                  },
+                                                                                        "width":  {
+                                                                                                      "expr":  {
+                                                                                                                   "Literal":  {
+                                                                                                                                   "Value":  "1D"
+                                                                                                                               }
+                                                                                                               }
+                                                                                                  },
+                                                                                        "show":  {
+                                                                                                     "expr":  {
+                                                                                                                  "Literal":  {
+                                                                                                                                  "Value":  "true"
+                                                                                                                              }
+                                                                                                              }
+                                                                                                 }
+                                                                                    }
+                                                                 }
+                                                             ]
+                                              },
+                   "drillFilterOtherVisuals":  true
+               }
+}

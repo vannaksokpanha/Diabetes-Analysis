@@ -1,0 +1,657 @@
+table diabetes_cleaned
+	lineageTag: d26a413d-adb1-4aa8-a032-b34e7c3b21c6
+
+	column PatientID
+		dataType: int64
+		formatString: 0
+		lineageTag: 995c8a64-3883-4a6c-8bc8-b1e1eb74c9f3
+		summarizeBy: count
+		sourceColumn: PatientID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f152af6-9f90-43be-9261-d95c757db88f
+		summarizeBy: sum
+		sourceColumn: Age
+
+		annotation SummarizationSetBy = Automatic
+
+	column Gender
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e466f81-879f-4a56-b0c1-1cae86a0022a
+		summarizeBy: sum
+		sourceColumn: Gender
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ethnicity
+		dataType: int64
+		formatString: 0
+		lineageTag: 41f47821-8df5-458b-90ef-b2facf00ef88
+		summarizeBy: sum
+		sourceColumn: Ethnicity
+
+		annotation SummarizationSetBy = Automatic
+
+	column SocioeconomicStatus
+		dataType: int64
+		formatString: 0
+		lineageTag: 3d0127d8-49e5-4918-a9d4-cdd67f91cf9e
+		summarizeBy: sum
+		sourceColumn: SocioeconomicStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column EducationLevel
+		dataType: int64
+		formatString: 0
+		lineageTag: 85385642-b614-4f8e-b0bc-e4316b4e85b2
+		summarizeBy: sum
+		sourceColumn: EducationLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column BMI
+		dataType: double
+		lineageTag: afecee02-6efe-4d12-9306-e762af80d97f
+		summarizeBy: sum
+		sourceColumn: BMI
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Smoking
+		dataType: int64
+		formatString: 0
+		lineageTag: 08078ed5-3503-4335-8e40-e135598b9ea5
+		summarizeBy: sum
+		sourceColumn: Smoking
+
+		annotation SummarizationSetBy = Automatic
+
+	column AlcoholConsumption
+		dataType: double
+		lineageTag: 74e3bc73-dc8d-40f6-b2da-ab85c7b0bacc
+		summarizeBy: sum
+		sourceColumn: AlcoholConsumption
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PhysicalActivity
+		dataType: double
+		lineageTag: e127cb03-6f8d-4a9f-8be7-e9c1bdc12cf9
+		summarizeBy: sum
+		sourceColumn: PhysicalActivity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DietQuality
+		dataType: double
+		lineageTag: a418d056-4a5f-4cc6-a71d-a9b3ac6c4bcc
+		summarizeBy: sum
+		sourceColumn: DietQuality
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SleepQuality
+		dataType: double
+		lineageTag: 93b1b0fe-565c-4834-a45b-828ebfb8e273
+		summarizeBy: sum
+		sourceColumn: SleepQuality
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FamilyHistoryDiabetes
+		dataType: int64
+		formatString: 0
+		lineageTag: d71aea4b-8d42-4340-91c5-aea337593387
+		summarizeBy: sum
+		sourceColumn: FamilyHistoryDiabetes
+
+		annotation SummarizationSetBy = Automatic
+
+	column GestationalDiabetes
+		dataType: int64
+		formatString: 0
+		lineageTag: 4a923050-c973-48e8-a8c7-e7000730e752
+		summarizeBy: sum
+		sourceColumn: GestationalDiabetes
+
+		annotation SummarizationSetBy = Automatic
+
+	column PolycysticOvarySyndrome
+		dataType: int64
+		formatString: 0
+		lineageTag: 61a1f9eb-77c0-4bd5-ab3c-fc8eae9820a1
+		summarizeBy: sum
+		sourceColumn: PolycysticOvarySyndrome
+
+		annotation SummarizationSetBy = Automatic
+
+	column PreviousPreDiabetes
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d9104c2-e05c-4fda-9380-bec88dda2b76
+		summarizeBy: sum
+		sourceColumn: PreviousPreDiabetes
+
+		annotation SummarizationSetBy = Automatic
+
+	column Hypertension
+		dataType: int64
+		formatString: 0
+		lineageTag: 92844618-3ae7-4b34-9881-e2f2aa31f183
+		summarizeBy: sum
+		sourceColumn: Hypertension
+
+		annotation SummarizationSetBy = Automatic
+
+	column SystolicBP
+		dataType: int64
+		formatString: 0
+		lineageTag: 6acef47a-72eb-496d-bfa0-8eb3de2fc2eb
+		summarizeBy: sum
+		sourceColumn: SystolicBP
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiastolicBP
+		dataType: int64
+		formatString: 0
+		lineageTag: ec2775fe-558b-455f-a618-0126911350d7
+		summarizeBy: sum
+		sourceColumn: DiastolicBP
+
+		annotation SummarizationSetBy = Automatic
+
+	column FastingBloodSugar
+		dataType: double
+		lineageTag: 41cf3485-12f5-4de2-8ce2-87f1fae59fc8
+		summarizeBy: sum
+		sourceColumn: FastingBloodSugar
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HbA1c
+		dataType: double
+		lineageTag: 64ac168d-cb6e-4f3e-b44c-e179ad3f656c
+		summarizeBy: sum
+		sourceColumn: HbA1c
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SerumCreatinine
+		dataType: double
+		lineageTag: 4e849dbb-87ef-4eb5-839c-b402993d6260
+		summarizeBy: sum
+		sourceColumn: SerumCreatinine
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BUNLevels
+		dataType: double
+		lineageTag: 9c906bdc-b43d-4276-81db-bc34b5f704ce
+		summarizeBy: sum
+		sourceColumn: BUNLevels
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CholesterolTotal
+		dataType: double
+		lineageTag: 2c930e2d-7915-41cc-abdd-59062baf5dcf
+		summarizeBy: sum
+		sourceColumn: CholesterolTotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CholesterolLDL
+		dataType: double
+		lineageTag: 748ccf3d-86db-4ef6-ad1c-594876ddfce4
+		summarizeBy: sum
+		sourceColumn: CholesterolLDL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CholesterolHDL
+		dataType: double
+		lineageTag: d39519af-5d41-4338-957c-59a104153d3b
+		summarizeBy: sum
+		sourceColumn: CholesterolHDL
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CholesterolTriglycerides
+		dataType: double
+		lineageTag: 598ad72b-8b51-4973-b85c-86edca9f6ab6
+		summarizeBy: sum
+		sourceColumn: CholesterolTriglycerides
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AntihypertensiveMedications
+		dataType: int64
+		formatString: 0
+		lineageTag: c5b5470a-64b1-4522-952d-bbc0930df8ce
+		summarizeBy: sum
+		sourceColumn: AntihypertensiveMedications
+
+		annotation SummarizationSetBy = Automatic
+
+	column Statins
+		dataType: int64
+		formatString: 0
+		lineageTag: 220cf600-d473-421c-a63c-a1515d4b5ee4
+		summarizeBy: sum
+		sourceColumn: Statins
+
+		annotation SummarizationSetBy = Automatic
+
+	column AntidiabeticMedications
+		dataType: int64
+		formatString: 0
+		lineageTag: 6e271996-aea9-42b1-8e01-1105f8f9f3bc
+		summarizeBy: sum
+		sourceColumn: AntidiabeticMedications
+
+		annotation SummarizationSetBy = Automatic
+
+	column FrequentUrination
+		dataType: int64
+		formatString: 0
+		lineageTag: 6ec4264e-2226-4c4f-bc0d-cc27aeffea00
+		summarizeBy: sum
+		sourceColumn: FrequentUrination
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExcessiveThirst
+		dataType: int64
+		formatString: 0
+		lineageTag: 367067d7-85a3-415a-a9fa-7115279bf09e
+		summarizeBy: sum
+		sourceColumn: ExcessiveThirst
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnexplainedWeightLoss
+		dataType: int64
+		formatString: 0
+		lineageTag: 2769965f-1aac-4b1f-bd38-f4f5e55f04c3
+		summarizeBy: sum
+		sourceColumn: UnexplainedWeightLoss
+
+		annotation SummarizationSetBy = Automatic
+
+	column FatigueLevels
+		dataType: double
+		lineageTag: 654030c9-c22b-43ec-a8a8-514bb65d26c7
+		summarizeBy: sum
+		sourceColumn: FatigueLevels
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BlurredVision
+		dataType: int64
+		formatString: 0
+		lineageTag: 8768579b-c494-4d0e-929e-a6a59c931f6a
+		summarizeBy: sum
+		sourceColumn: BlurredVision
+
+		annotation SummarizationSetBy = Automatic
+
+	column SlowHealingSores
+		dataType: int64
+		formatString: 0
+		lineageTag: d8a8d3b6-b67c-42da-97f8-8b75d5925997
+		summarizeBy: sum
+		sourceColumn: SlowHealingSores
+
+		annotation SummarizationSetBy = Automatic
+
+	column TinglingHandsFeet
+		dataType: int64
+		formatString: 0
+		lineageTag: cf89858e-d61a-4676-88d1-cb79e9c3d83e
+		summarizeBy: sum
+		sourceColumn: TinglingHandsFeet
+
+		annotation SummarizationSetBy = Automatic
+
+	column QualityOfLifeScore
+		dataType: double
+		lineageTag: 33fd3c82-4951-4e95-a94c-fc6516ef6cf0
+		summarizeBy: sum
+		sourceColumn: QualityOfLifeScore
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HeavyMetalsExposure
+		dataType: int64
+		formatString: 0
+		lineageTag: 9bb4a3b3-eb93-4681-b4ca-39a9db9c097b
+		summarizeBy: sum
+		sourceColumn: HeavyMetalsExposure
+
+		annotation SummarizationSetBy = Automatic
+
+	column OccupationalExposureChemicals
+		dataType: int64
+		formatString: 0
+		lineageTag: e31f0171-ac08-483e-89fb-1793a1f0613a
+		summarizeBy: sum
+		sourceColumn: OccupationalExposureChemicals
+
+		annotation SummarizationSetBy = Automatic
+
+	column WaterQuality
+		dataType: int64
+		formatString: 0
+		lineageTag: 624b789c-d734-4fa3-a98f-6d9e335207d0
+		summarizeBy: sum
+		sourceColumn: WaterQuality
+
+		annotation SummarizationSetBy = Automatic
+
+	column MedicalCheckupsFrequency
+		dataType: double
+		lineageTag: c05b3101-aa69-4e6e-8475-f0f8dea999db
+		summarizeBy: sum
+		sourceColumn: MedicalCheckupsFrequency
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MedicationAdherence
+		dataType: double
+		lineageTag: 683562e3-04c5-4567-9e2c-2aedc9a2d6b3
+		summarizeBy: sum
+		sourceColumn: MedicationAdherence
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column HealthLiteracy
+		dataType: double
+		lineageTag: 3cf60f8a-e32d-4b0a-bf81-8c7c0a241d91
+		summarizeBy: sum
+		sourceColumn: HealthLiteracy
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Diagnosis
+		dataType: int64
+		formatString: 0
+		lineageTag: 5de83bc3-4390-4ae1-9d21-87f3f1368b39
+		summarizeBy: sum
+		sourceColumn: Diagnosis
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsInvalidBP
+		dataType: int64
+		formatString: 0
+		lineageTag: 6bd337e3-97f0-4a94-8784-694557b64213
+		summarizeBy: sum
+		sourceColumn: IsInvalidBP
+
+		annotation SummarizationSetBy = Automatic
+
+	column Diagnosis_Label
+		dataType: string
+		lineageTag: 925f0137-491d-4758-9fc8-d7373029756e
+		summarizeBy: none
+		sourceColumn: Diagnosis_Label
+
+		annotation SummarizationSetBy = Automatic
+
+	column Age_Group
+		dataType: string
+		lineageTag: 2324af40-b52c-4889-8c43-b59c74fd32e2
+		summarizeBy: none
+		sourceColumn: Age_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	column BMI_Category
+		dataType: string
+		lineageTag: 96a79f59-5e4a-4c83-a8f2-74fd5bb0ef07
+		summarizeBy: none
+		sourceColumn: BMI_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column HbA1c_Category
+		dataType: string
+		lineageTag: 6ca701d0-5aee-4816-bf81-241fcd5023a4
+		summarizeBy: none
+		sourceColumn: HbA1c_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column FBS_Category
+		dataType: string
+		lineageTag: a5347d46-6562-461a-9922-8a5e226b7a2f
+		summarizeBy: none
+		sourceColumn: FBS_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column BP_Category
+		dataType: string
+		lineageTag: 0a7c4173-2479-4e41-a59d-8b8ecf2de756
+		summarizeBy: none
+		sourceColumn: BP_Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Symptom_Count
+		dataType: int64
+		formatString: 0
+		lineageTag: 04eb9c44-ec4a-49de-857a-e682ba9cb084
+		summarizeBy: sum
+		sourceColumn: Symptom_Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column Diagnosis_Display = IF('diabetes_cleaned'[Diagnosis] = 1, "Diabetes", "Non-diabetes")
+		lineageTag: 16cb6ee2-66e1-4f65-a3f9-8ae583f3c4a9
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Symptom_Count_Group = SWITCH(TRUE(), 'diabetes_cleaned'[Symptom_Count] = 0, "0 Symptoms", 'diabetes_cleaned'[Symptom_Count] = 1, "1 Symptom", 'diabetes_cleaned'[Symptom_Count] = 2, "2 Symptoms", "3+ Symptoms")
+		lineageTag: 0dce33a5-c4da-4f01-bfa5-063405e9354a
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P2_FBS_Bin = INT(diabetes_cleaned[FastingBloodSugar] / 10) * 10
+		formatString: 0
+		lineageTag: 9b8b4a65-217e-48c4-88ee-f6bc31bcf45e
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column P2_HbA1c_Bin = INT(diabetes_cleaned[HbA1c] * 2) / 2
+		lineageTag: 07d09f1a-5b56-4189-a77e-73634cf48a00
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column P2_Glycemic_Quadrant = IF(diabetes_cleaned[FastingBloodSugar] >= 126 && diabetes_cleaned[HbA1c] >= 6.5, "1. Both High (FBS>=126 & HbA1c>=6.5%)", IF(diabetes_cleaned[FastingBloodSugar] < 126 && diabetes_cleaned[HbA1c] >= 6.5, "2. Only HbA1c High (>=6.5%)", IF(diabetes_cleaned[FastingBloodSugar] >= 126 && diabetes_cleaned[HbA1c] < 6.5, "3. Only FBS High (>=126)", "4. Neither High")))
+		lineageTag: 24cf57b6-1f67-4227-8007-4b25c4373e81
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P2_Lab_Status = IF(diabetes_cleaned[SystolicBP] > diabetes_cleaned[DiastolicBP] && (diabetes_cleaned[CholesterolLDL] + diabetes_cleaned[CholesterolHDL]) <= diabetes_cleaned[CholesterolTotal], "Valid Labs", "Flagged Lab Anomaly")
+		lineageTag: effd6c50-063d-4e24-bec8-c6fad01356ba
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P2_Gender = IF(diabetes_cleaned[Gender] = 1, "Female", "Male")
+		lineageTag: 6003579d-800c-452a-b14d-843d21b5aa56
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P2_Age_Group = IF(diabetes_cleaned[Age] < 35, "20-34 yrs", IF(diabetes_cleaned[Age] < 50, "35-49 yrs", IF(diabetes_cleaned[Age] < 65, "50-64 yrs", "65-90 yrs")))
+		lineageTag: a677c81d-761d-4f79-9016-cab0a14e34bb
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P1_Age_Decade = IF(diabetes_cleaned[Age] < 30, "20–29", IF(diabetes_cleaned[Age] < 40, "30–39", IF(diabetes_cleaned[Age] < 50, "40–49", IF(diabetes_cleaned[Age] < 60, "50–59", IF(diabetes_cleaned[Age] < 70, "60–69", IF(diabetes_cleaned[Age] < 80, "70–79", "80+"))))))
+		lineageTag: 9f1a4b20-1c82-4e7a-b201-000000000001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P1_BMI_Sort = SWITCH(diabetes_cleaned[BMI_Category], "Underweight", 1, "Normal", 2, "Overweight", 3, "Obese", 4, 5)
+		isHidden
+		formatString: 0
+		lineageTag: 9f1a4b20-1c82-4e7a-b201-000000000002
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P1_BMI_Level = diabetes_cleaned[BMI_Category]
+		lineageTag: 9f1a4b20-1c82-4e7a-b201-000000000003
+		summarizeBy: none
+		sortByColumn: P1_BMI_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column P1_Education_Label = SWITCH(diabetes_cleaned[EducationLevel], 0, "No education", 1, "High School", 2, "Bachelor's", 3, "Higher", "Other")
+		lineageTag: 9f1a4b20-1c82-4e7a-b201-000000000004
+		summarizeBy: none
+		sortByColumn: EducationLevel
+
+		annotation SummarizationSetBy = Automatic
+
+	column P1_Socioeconomic_Label = SWITCH(diabetes_cleaned[SocioeconomicStatus], 0, "Low", 1, "Middle", 2, "High", "Other")
+		lineageTag: 9f1a4b20-1c82-4e7a-b201-000000000005
+		summarizeBy: none
+		sortByColumn: SocioeconomicStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column P1_Diagnosis_Status = IF(diabetes_cleaned[Diagnosis] = 1, "Diagnosed", "Not diagnosed")
+		lineageTag: 9f1a4b20-1c82-4e7a-b201-000000000006
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P5_Risk_Flag_Count = IF(diabetes_cleaned[HbA1c] >= 6.5, 1, 0) + IF(diabetes_cleaned[FastingBloodSugar] >= 126, 1, 0) + IF(diabetes_cleaned[Hypertension] = 1, 1, 0) + IF(diabetes_cleaned[Symptom_Count] >= 2, 1, 0) + IF(diabetes_cleaned[FamilyHistoryDiabetes] = 1, 1, 0)
+		formatString: 0
+		lineageTag: 5e2a8c10-7b31-4f99-c501-000000000001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P5_Risk_Flag_Group = IF(diabetes_cleaned[P5_Risk_Flag_Count] >= 4, "4+", FORMAT(diabetes_cleaned[P5_Risk_Flag_Count], "0"))
+		lineageTag: 5e2a8c10-7b31-4f99-c501-000000000002
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P5_HbA1c_Bin_Sort = IF(diabetes_cleaned[HbA1c] >= 9, 1, IF(diabetes_cleaned[HbA1c] >= 8, 2, IF(diabetes_cleaned[HbA1c] >= 7, 3, IF(diabetes_cleaned[HbA1c] >= 6.5, 4, IF(diabetes_cleaned[HbA1c] >= 5.7, 5, IF(diabetes_cleaned[HbA1c] >= 5, 6, 7))))))
+		isHidden
+		formatString: 0
+		lineageTag: 5e2a8c10-7b31-4f99-c501-000000000003
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P5_HbA1c_Bin = SWITCH(diabetes_cleaned[P5_HbA1c_Bin_Sort], 1, "9.0–10.0%", 2, "8.0–9.0%", 3, "7.0–8.0%", 4, "6.5–7.0%", 5, "5.7–6.5%", 6, "5.0–5.7%", "4.0–5.0%")
+		lineageTag: 5e2a8c10-7b31-4f99-c501-000000000004
+		summarizeBy: none
+		sortByColumn: P5_HbA1c_Bin_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column P5_FBS_Bin_Sort = IF(diabetes_cleaned[FastingBloodSugar] < 98, 1, IF(diabetes_cleaned[FastingBloodSugar] < 126, 2, IF(diabetes_cleaned[FastingBloodSugar] < 154, 3, IF(diabetes_cleaned[FastingBloodSugar] < 182, 4, 5))))
+		isHidden
+		formatString: 0
+		lineageTag: 5e2a8c10-7b31-4f99-c501-000000000005
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column P5_FBS_Bin = SWITCH(diabetes_cleaned[P5_FBS_Bin_Sort], 1, "70–98", 2, "98–126", 3, "126–154", 4, "154–182", "182–200")
+		lineageTag: 5e2a8c10-7b31-4f99-c501-000000000006
+		summarizeBy: none
+		sortByColumn: P5_FBS_Bin_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Filter_High_BP = IF(diabetes_cleaned[Hypertension] = 1, "Yes", "No")
+		lineageTag: 5e2a8c10-7b31-4f99-f601-000000000001
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Filter_Family_History = IF(diabetes_cleaned[FamilyHistoryDiabetes] = 1, "Yes", "No")
+		lineageTag: 5e2a8c10-7b31-4f99-f601-000000000002
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column Filter_Smoking = IF(diabetes_cleaned[Smoking] = 1, "Smoker", "Non-Smoker")
+		lineageTag: 5e2a8c10-7b31-4f99-f601-000000000003
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition diabetes_cleaned = m
+		mode: import
+		source =
+				let
+				  Source = Csv.Document(Web.Contents("https://cadtedu-my.sharepoint.com/personal/vannaksokpanha_chhoun_student_cadt_edu_kh/Documents/diabetes_cleaned.csv"), [Delimiter = ",", Columns = 53, QuoteStyle = QuoteStyle.None]),
+				  #"Promoted headers" = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				  #"Changed column type" = Table.TransformColumnTypes(#"Promoted headers", {{"PatientID", Int64.Type}, {"Age", Int64.Type}, {"Gender", Int64.Type}, {"Ethnicity", Int64.Type}, {"SocioeconomicStatus", Int64.Type}, {"EducationLevel", Int64.Type}, {"BMI", type number}, {"Smoking", Int64.Type}, {"AlcoholConsumption", type number}, {"PhysicalActivity", type number}, {"DietQuality", type number}, {"SleepQuality", type number}, {"FamilyHistoryDiabetes", Int64.Type}, {"GestationalDiabetes", Int64.Type}, {"PolycysticOvarySyndrome", Int64.Type}, {"PreviousPreDiabetes", Int64.Type}, {"Hypertension", Int64.Type}, {"SystolicBP", Int64.Type}, {"DiastolicBP", Int64.Type}, {"FastingBloodSugar", type number}, {"HbA1c", type number}, {"SerumCreatinine", type number}, {"BUNLevels", type number}, {"CholesterolTotal", type number}, {"CholesterolLDL", type number}, {"CholesterolHDL", type number}, {"CholesterolTriglycerides", type number}, {"AntihypertensiveMedications", Int64.Type}, {"Statins", Int64.Type}, {"AntidiabeticMedications", Int64.Type}, {"FrequentUrination", Int64.Type}, {"ExcessiveThirst", Int64.Type}, {"UnexplainedWeightLoss", Int64.Type}, {"FatigueLevels", type number}, {"BlurredVision", Int64.Type}, {"SlowHealingSores", Int64.Type}, {"TinglingHandsFeet", Int64.Type}, {"QualityOfLifeScore", type number}, {"HeavyMetalsExposure", Int64.Type}, {"OccupationalExposureChemicals", Int64.Type}, {"WaterQuality", Int64.Type}, {"MedicalCheckupsFrequency", type number}, {"MedicationAdherence", type number}, {"HealthLiteracy", type number}, {"Diagnosis", Int64.Type}, {"IsInvalidBP", Int64.Type}, {"Diagnosis_Label", type text}, {"Age_Group", type text}, {"BMI_Category", type text}, {"HbA1c_Category", type text}, {"FBS_Category", type text}, {"BP_Category", type text}, {"Symptom_Count", Int64.Type}})
+				in
+				  #"Changed column type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,39 @@
+table Page5_Measures
+	lineageTag: 5e2a8c10-7b31-4f99-e501-000000000001
+
+	measure 'P5 Both High Diabetes Rate' = CALCULATE(AVERAGE('diabetes_cleaned'[Diagnosis]), 'diabetes_cleaned'[HbA1c] >= 6.5, 'diabetes_cleaned'[FastingBloodSugar] >= 126)
+		formatString: 0%;-0%;0%
+		lineageTag: 5e2a8c10-7b31-4f99-e501-000000000002
+
+	measure 'P5 High vs Low Flags KPI' = VAR rHigh = CALCULATE(AVERAGE('diabetes_cleaned'[Diagnosis]), 'diabetes_cleaned'[P5_Risk_Flag_Count] >= 2) VAR rLow = CALCULATE(AVERAGE('diabetes_cleaned'[Diagnosis]), 'diabetes_cleaned'[P5_Risk_Flag_Count] <= 1) RETURN FORMAT(rHigh, "0%") & " vs " & FORMAT(rLow, "0%")
+		lineageTag: 5e2a8c10-7b31-4f99-e501-000000000003
+
+	measure 'P5 High BP Diabetes Rate' = CALCULATE(AVERAGE('diabetes_cleaned'[Diagnosis]), 'diabetes_cleaned'[Hypertension] = 1)
+		formatString: 0%;-0%;0%
+		lineageTag: 5e2a8c10-7b31-4f99-e501-000000000004
+
+	measure 'P5 High Risk Share' = DIVIDE(CALCULATE(COUNTROWS('diabetes_cleaned'), 'diabetes_cleaned'[P5_Risk_Flag_Count] >= 2), COUNTROWS('diabetes_cleaned'), 0)
+		formatString: 0%;-0%;0%
+		lineageTag: 5e2a8c10-7b31-4f99-e501-000000000005
+
+	measure 'P5 High Risk Count Subtitle' = "of patients are high risk (" & FORMAT(CALCULATE(COUNTROWS('diabetes_cleaned'), 'diabetes_cleaned'[P5_Risk_Flag_Count] >= 2), "#,0") & " with 2+ flags)"
+		lineageTag: 5e2a8c10-7b31-4f99-e501-000000000006
+
+	measure 'P5 Risk Factor Diabetes Rate' = VAR k = SELECTEDVALUE('Dim_Risk_Factor'[FactorKey]) RETURN SWITCH(k, 1, CALCULATE(AVERAGE('diabetes_cleaned'[Diagnosis]), 'diabetes_cleaned'[FastingBloodSugar] >= 126), 2, CALCULATE(AVERAGE('diabetes_cleaned'[Diagnosis]), 'diabetes_cleaned'[HbA1c] >= 6.5), 3, CALCULATE(AVERAGE('diabetes_cleaned'[Diagnosis]), 'diabetes_cleaned'[Symptom_Count] >= 2), 4, CALCULATE(AVERAGE('diabetes_cleaned'[Diagnosis]), 'diabetes_cleaned'[Hypertension] = 1), 5, CALCULATE(AVERAGE('diabetes_cleaned'[Diagnosis]), 'diabetes_cleaned'[Smoking] = 1), 6, CALCULATE(AVERAGE('diabetes_cleaned'[Diagnosis]), 'diabetes_cleaned'[FamilyHistoryDiabetes] = 1), 7, CALCULATE(AVERAGE('diabetes_cleaned'[Diagnosis]), 'diabetes_cleaned'[BMI_Category] = "Obese"), 8, CALCULATE(AVERAGE('diabetes_cleaned'[Diagnosis]), 'diabetes_cleaned'[Age] >= 65), 9, CALCULATE(AVERAGE('diabetes_cleaned'[Diagnosis]), 'diabetes_cleaned'[PreviousPreDiabetes] = 1), BLANK())
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 5e2a8c10-7b31-4f99-e501-000000000007
+
+	column Value
+		isHidden
+		lineageTag: 5e2a8c10-7b31-4f99-e501-000000000008
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Page5_Measures = calculated
+		mode: import
+		source = { "Page 5" }
+
+	annotation PBI_Id = 5e2a8c107b314f99e501000000000009

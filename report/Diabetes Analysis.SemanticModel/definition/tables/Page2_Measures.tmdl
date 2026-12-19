@@ -1,0 +1,49 @@
+table Page2_Measures
+	lineageTag: ddcab042-f9e1-4986-b0e3-ce9e19bd0613
+
+	measure 'P2 Total Patients' = COUNTROWS(diabetes_cleaned)
+		formatString: 0
+		lineageTag: c38892f3-8a60-4cd4-9a24-f4be66d6cedc
+
+	measure 'P2 Diabetes Rate %' = DIVIDE(CALCULATE(COUNTROWS(diabetes_cleaned), diabetes_cleaned[Diagnosis] = 1), COUNTROWS(diabetes_cleaned), 0)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e74e0280-8242-4185-ac89-c06c53882ae3
+
+	measure 'P2 Avg Fasting Sugar' = FORMAT(AVERAGE(diabetes_cleaned[FastingBloodSugar]), "0.0") & " mg/dL"
+		lineageTag: 2e1d9ae1-43de-447e-87c4-e114505ba44e
+
+	measure 'P2 Avg HbA1c' = FORMAT(AVERAGE(diabetes_cleaned[HbA1c]), "0.00") & "%"
+		lineageTag: 5417c401-d3ba-44d8-8418-af80d68c1683
+
+	measure 'P2 Flagged Lab Rows' = FORMAT(CALCULATE(COUNTROWS(diabetes_cleaned), diabetes_cleaned[P2_Lab_Status] = "Flagged Lab Anomaly"), "#,##0") & " rows"
+		lineageTag: c029456f-1b4d-4ea6-8b17-be9b4ba99b84
+
+	measure 'P2 Healthy Lab Avg' = VAR _id = SELECTEDVALUE(Dim_Lab_Panel[Lab_Order]) RETURN CALCULATE(SWITCH(_id, 1, AVERAGE(diabetes_cleaned[FastingBloodSugar]), 2, AVERAGE(diabetes_cleaned[HbA1c]), 3, AVERAGE(diabetes_cleaned[SystolicBP]), 4, AVERAGE(diabetes_cleaned[DiastolicBP]), 5, AVERAGE(diabetes_cleaned[CholesterolTotal]), 6, AVERAGE(diabetes_cleaned[CholesterolLDL]), 7, AVERAGE(diabetes_cleaned[CholesterolHDL]), 8, AVERAGE(diabetes_cleaned[CholesterolTriglycerides]), 9, AVERAGE(diabetes_cleaned[SerumCreatinine]), 10, AVERAGE(diabetes_cleaned[BUNLevels])), diabetes_cleaned[Diagnosis] = 0)
+		formatString: 0.00
+		lineageTag: f9ff3b75-3549-41e4-b500-6bfed341877a
+
+	measure 'P2 Diabetic Lab Avg' = VAR _id = SELECTEDVALUE(Dim_Lab_Panel[Lab_Order]) RETURN CALCULATE(SWITCH(_id, 1, AVERAGE(diabetes_cleaned[FastingBloodSugar]), 2, AVERAGE(diabetes_cleaned[HbA1c]), 3, AVERAGE(diabetes_cleaned[SystolicBP]), 4, AVERAGE(diabetes_cleaned[DiastolicBP]), 5, AVERAGE(diabetes_cleaned[CholesterolTotal]), 6, AVERAGE(diabetes_cleaned[CholesterolLDL]), 7, AVERAGE(diabetes_cleaned[CholesterolHDL]), 8, AVERAGE(diabetes_cleaned[CholesterolTriglycerides]), 9, AVERAGE(diabetes_cleaned[SerumCreatinine]), 10, AVERAGE(diabetes_cleaned[BUNLevels])), diabetes_cleaned[Diagnosis] = 1)
+		lineageTag: 58a0836e-cb91-434d-accb-492937b41367
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'P2 Lab Gap' = [P2 Diabetic Lab Avg] - [P2 Healthy Lab Avg]
+		lineageTag: e5bd537a-9907-4566-a3d5-d435ff2617c4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Value
+		isHidden
+		lineageTag: 36867999-90c8-435b-a863-71a1de7e783e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Page2_Measures = calculated
+		mode: import
+		source = { "Page 2" }
+
+	annotation PBI_Id = 2b4a8d3a21a24e1792b8ffe26be5c34f
+

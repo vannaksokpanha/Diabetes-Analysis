@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["diabetes_cleaned"]
+
+annotation __LastRPTime = 134417043777957401
+
+annotation PBI_ProTooling = ["WebModelingEdit","TMDLView_Desktop","DaxQueryView_Desktop","DevMode"]
+
+ref table diabetes_cleaned
+ref table Dim_Symptom
+ref table Dim_Symptom_Col
+ref table Page4_Measures
+ref table Dim_Lab_Panel
+ref table Page2_Measures
+ref table Page1_Measures
+ref table Page3_Measures
+ref table Dim_Risk_Factor
+ref table Page5_Measures
+
+ref cultureInfo en-US
+

@@ -1,0 +1,22 @@
+table Dim_Symptom_Col
+	lineageTag: b137c0c0-3cf5-44bd-b084-32c2338dccab
+
+	column ColKey
+		isHidden
+		formatString: 0
+		lineageTag: 3021e296-5c2f-454b-90b0-a1bf1352d8ce
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: [ColKey]
+
+	column ColSymptom
+		lineageTag: 6e9402df-74bf-47ec-a9c0-29e5faf03078
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ColSymptom]
+		sortByColumn: ColKey
+
+	partition Dim_Symptom_Col = calculated
+		mode: import
+		source = DATATABLE("ColKey", INTEGER, "ColSymptom", STRING, { { 1, "Freq. Urination" }, { 2, "Excessive Thirst" }, { 3, "Tingling" }, { 4, "Weight Loss" }, { 5, "Slow Healing" }, { 6, "Blurred Vision" } })
+

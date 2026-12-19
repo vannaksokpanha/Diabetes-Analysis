@@ -1,0 +1,176 @@
+{
+    "name":  "1a1125a8601b48dfd9ca",
+    "displayOption":  "FitToPage",
+    "width":  1920,
+    "objects":  {
+                    "background":  [
+                                       {
+                                           "properties":  {
+                                                              "transparency":  {
+                                                                                   "expr":  {
+                                                                                                "Literal":  {
+                                                                                                                "Value":  "0D"
+                                                                                                            }
+                                                                                            }
+                                                                               },
+                                                              "color":  {
+                                                                            "solid":  {
+                                                                                          "color":  {
+                                                                                                        "expr":  {
+                                                                                                                     "Literal":  {
+                                                                                                                                     "Value":  "\u0027#F3F6FA\u0027"
+                                                                                                                                 }
+                                                                                                                 }
+                                                                                                    }
+                                                                                      }
+                                                                        }
+                                                          }
+                                       }
+                                   ]
+                },
+    "height":  1080,
+    "displayName":  "Blood \u0026 Health Indicators",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+    "visualInteractions":  [
+                               {
+                                   "target":  "2513f60d8b825d9adefb",
+                                   "source":  "082783793ff0edaa8fc4",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "2c982ffaebb956ad276c",
+                                   "source":  "082783793ff0edaa8fc4",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "c67e1d5452758f47cf98",
+                                   "source":  "082783793ff0edaa8fc4",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p2kpi01rate00001",
+                                   "source":  "082783793ff0edaa8fc4",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p2kpi02fbs000002",
+                                   "source":  "082783793ff0edaa8fc4",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p2kpi03hba1c0003",
+                                   "source":  "082783793ff0edaa8fc4",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p2kpi04anom00004",
+                                   "source":  "082783793ff0edaa8fc4",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "082783793ff0edaa8fc4",
+                                   "source":  "2513f60d8b825d9adefb",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "2c982ffaebb956ad276c",
+                                   "source":  "2513f60d8b825d9adefb",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "c67e1d5452758f47cf98",
+                                   "source":  "2513f60d8b825d9adefb",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p2kpi01rate00001",
+                                   "source":  "2513f60d8b825d9adefb",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p2kpi02fbs000002",
+                                   "source":  "2513f60d8b825d9adefb",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p2kpi03hba1c0003",
+                                   "source":  "2513f60d8b825d9adefb",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p2kpi04anom00004",
+                                   "source":  "2513f60d8b825d9adefb",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "082783793ff0edaa8fc4",
+                                   "source":  "2c982ffaebb956ad276c",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "2513f60d8b825d9adefb",
+                                   "source":  "2c982ffaebb956ad276c",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "c67e1d5452758f47cf98",
+                                   "source":  "2c982ffaebb956ad276c",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p2kpi01rate00001",
+                                   "source":  "2c982ffaebb956ad276c",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p2kpi02fbs000002",
+                                   "source":  "2c982ffaebb956ad276c",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p2kpi03hba1c0003",
+                                   "source":  "2c982ffaebb956ad276c",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p2kpi04anom00004",
+                                   "source":  "2c982ffaebb956ad276c",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "082783793ff0edaa8fc4",
+                                   "source":  "c67e1d5452758f47cf98",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "2513f60d8b825d9adefb",
+                                   "source":  "c67e1d5452758f47cf98",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "2c982ffaebb956ad276c",
+                                   "source":  "c67e1d5452758f47cf98",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p2kpi01rate00001",
+                                   "source":  "c67e1d5452758f47cf98",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p2kpi02fbs000002",
+                                   "source":  "c67e1d5452758f47cf98",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p2kpi03hba1c0003",
+                                   "source":  "c67e1d5452758f47cf98",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p2kpi04anom00004",
+                                   "source":  "c67e1d5452758f47cf98",
+                                   "type":  "DataFilter"
+                               }
+                           ]
+}

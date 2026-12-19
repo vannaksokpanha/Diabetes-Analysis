@@ -1,0 +1,52 @@
+table Dim_Lab_Panel
+	lineageTag: ec0ef622-2cf7-4c40-afc0-58d0d0639494
+
+	column Lab_Order
+		formatString: 0
+		lineageTag: 48f2a5e5-8586-4652-bffd-34adaa34cd3a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Lab_Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Panel
+		lineageTag: 04c3df0a-98c9-4e53-99b9-bb4591fa0959
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Panel]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lab_Test
+		lineageTag: 3a604aa3-ac81-4ba2-924d-a289c7e34d73
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Lab_Test]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Unit
+		lineageTag: 2e2bff60-b24a-4f45-8cd3-435e4f436efe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Unit]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Cutoff
+		lineageTag: e8c3e560-3694-4993-8478-2e1a090b93ce
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [Cutoff]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dim_Lab_Panel = calculated
+		mode: import
+		source = DATATABLE("Lab_Order", INTEGER, "Panel", STRING, "Lab_Test", STRING, "Unit", STRING, "Cutoff", DOUBLE, { { 1, "1. Glycemic", "01. Fasting Blood Sugar", "mg/dL", 126.0 }, { 2, "1. Glycemic", "02. HbA1c", "%", 6.5 }, { 3, "2. Blood Pressure", "03. Systolic BP", "mmHg", 130.0 }, { 4, "2. Blood Pressure", "04. Diastolic BP", "mmHg", 80.0 }, { 5, "3. Cholesterol", "05. Total Cholesterol", "mg/dL", 200.0 }, { 6, "3. Cholesterol", "06. LDL Cholesterol", "mg/dL", 130.0 }, { 7, "3. Cholesterol", "07. HDL Cholesterol", "mg/dL", 40.0 }, { 8, "3. Cholesterol", "08. Triglycerides", "mg/dL", 150.0 }, { 9, "4. Kidney", "09. Serum Creatinine", "mg/dL", 1.3 }, { 10, "4. Kidney", "10. BUN Levels", "mg/dL", 20.0 } })
+
+	annotation PBI_Id = c3ec314b6e87480bb6f238a183d81fca
+

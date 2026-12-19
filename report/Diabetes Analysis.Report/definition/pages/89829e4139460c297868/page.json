@@ -1,0 +1,176 @@
+{
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+    "name":  "89829e4139460c297868",
+    "displayName":  "High-Risk Groups",
+    "displayOption":  "FitToPage",
+    "height":  1080,
+    "width":  1920,
+    "objects":  {
+                    "background":  [
+                                       {
+                                           "properties":  {
+                                                              "transparency":  {
+                                                                                   "expr":  {
+                                                                                                "Literal":  {
+                                                                                                                "Value":  "0D"
+                                                                                                            }
+                                                                                            }
+                                                                               },
+                                                              "color":  {
+                                                                            "solid":  {
+                                                                                          "color":  {
+                                                                                                        "expr":  {
+                                                                                                                     "Literal":  {
+                                                                                                                                     "Value":  "\u0027#F3F6FA\u0027"
+                                                                                                                                 }
+                                                                                                                 }
+                                                                                                    }
+                                                                                      }
+                                                                        }
+                                                          }
+                                       }
+                                   ]
+                },
+    "visualInteractions":  [
+                               {
+                                   "target":  "p5cht02heatmap002",
+                                   "source":  "p5cht01flagjump01",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5cht03factors003",
+                                   "source":  "p5cht01flagjump01",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5cht04scatter004",
+                                   "source":  "p5cht01flagjump01",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5kpi01bothhigh01",
+                                   "source":  "p5cht01flagjump01",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5kpi02flagsvs002",
+                                   "source":  "p5cht01flagjump01",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5kpi03highbp0003",
+                                   "source":  "p5cht01flagjump01",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5kpi04hrshare004",
+                                   "source":  "p5cht01flagjump01",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5cht01flagjump01",
+                                   "source":  "p5cht02heatmap002",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5cht03factors003",
+                                   "source":  "p5cht02heatmap002",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5cht04scatter004",
+                                   "source":  "p5cht02heatmap002",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5kpi01bothhigh01",
+                                   "source":  "p5cht02heatmap002",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5kpi02flagsvs002",
+                                   "source":  "p5cht02heatmap002",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5kpi03highbp0003",
+                                   "source":  "p5cht02heatmap002",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5kpi04hrshare004",
+                                   "source":  "p5cht02heatmap002",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5cht01flagjump01",
+                                   "source":  "p5cht03factors003",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5cht02heatmap002",
+                                   "source":  "p5cht03factors003",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5cht04scatter004",
+                                   "source":  "p5cht03factors003",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5kpi01bothhigh01",
+                                   "source":  "p5cht03factors003",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5kpi02flagsvs002",
+                                   "source":  "p5cht03factors003",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5kpi03highbp0003",
+                                   "source":  "p5cht03factors003",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5kpi04hrshare004",
+                                   "source":  "p5cht03factors003",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5cht01flagjump01",
+                                   "source":  "p5cht04scatter004",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5cht02heatmap002",
+                                   "source":  "p5cht04scatter004",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5cht03factors003",
+                                   "source":  "p5cht04scatter004",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5kpi01bothhigh01",
+                                   "source":  "p5cht04scatter004",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5kpi02flagsvs002",
+                                   "source":  "p5cht04scatter004",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5kpi03highbp0003",
+                                   "source":  "p5cht04scatter004",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p5kpi04hrshare004",
+                                   "source":  "p5cht04scatter004",
+                                   "type":  "DataFilter"
+                               }
+                           ]
+}

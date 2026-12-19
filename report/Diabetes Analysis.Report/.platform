@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Diabetes Analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "49ca541b-0cb7-4442-8f3c-6d93f56aafb1"
+  }
+}

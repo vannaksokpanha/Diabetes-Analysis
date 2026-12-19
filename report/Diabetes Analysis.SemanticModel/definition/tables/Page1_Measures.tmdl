@@ -1,0 +1,41 @@
+table Page1_Measures
+	lineageTag: 9f1a4b20-1c82-4e7a-a101-000000000001
+
+	measure 'Overview Total Patients' = DISTINCTCOUNT('diabetes_cleaned'[PatientID])
+		formatString: #,0
+		lineageTag: 9f1a4b20-1c82-4e7a-a101-000000000002
+
+	measure 'Diagnosed Patients' = CALCULATE(DISTINCTCOUNT('diabetes_cleaned'[PatientID]), 'diabetes_cleaned'[Diagnosis] = 1)
+		formatString: #,0
+		lineageTag: 9f1a4b20-1c82-4e7a-a101-000000000003
+
+	measure 'Diabetes Rate' = AVERAGE('diabetes_cleaned'[Diagnosis])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 9f1a4b20-1c82-4e7a-a101-000000000004
+
+	measure 'Average Age' = AVERAGE('diabetes_cleaned'[Age])
+		formatString: 0.00
+		lineageTag: 9f1a4b20-1c82-4e7a-a101-000000000005
+
+	measure 'Average of Diagnosis' = AVERAGE('diabetes_cleaned'[Diagnosis])
+		formatString: 0.00
+		lineageTag: 9f1a4b20-1c82-4e7a-a101-000000000009
+
+	measure 'Overview Group Count' = COUNTROWS('diabetes_cleaned')
+		formatString: #,0
+		lineageTag: 9f1a4b20-1c82-4e7a-a101-000000000006
+
+	column Value
+		isHidden
+		lineageTag: 9f1a4b20-1c82-4e7a-a101-000000000007
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Page1_Measures = calculated
+		mode: import
+		source = { "Page 1" }
+
+	annotation PBI_Id = 9f1a4b201c824e7aa101000000000008

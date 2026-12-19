@@ -1,0 +1,199 @@
+// ============================================================================
+// DIABETES RISK FACTORS AND HEALTH INDICATORS: A STATISTICAL ANALYSIS (CADT)
+// PAGE 4 — SYMPTOMS & QUALITY OF LIFE (MEMBER 4)
+// Complete DAX Calculated Columns, Disconnected Helper Tables, and Measures
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 1. CALCULATED COLUMNS ON 'diabetes_cleaned'
+//    (Additive only — does not alter any existing columns)
+// ----------------------------------------------------------------------------
+
+// Readable Diagnosis label matching project terminology ("Non-diabetes" / "Diabetes")
+Diagnosis_Display =
+IF('diabetes_cleaned'[Diagnosis] = 1, "Diabetes", "Non-diabetes")
+
+// Grouped Symptom Count for QoL comparison (collapsing sparse counts 3, 4, 5 into "3+ Symptoms")
+// Note: Original 'diabetes_cleaned'[Symptom_Count] (0..5) is preserved for Visualization 4.
+Symptom_Count_Group =
+SWITCH(
+    TRUE(),
+    'diabetes_cleaned'[Symptom_Count] = 0, "0 Symptoms",
+    'diabetes_cleaned'[Symptom_Count] = 1, "1 Symptom",
+    'diabetes_cleaned'[Symptom_Count] = 2, "2 Symptoms",
+    "3+ Symptoms"
+)
+
+// ----------------------------------------------------------------------------
+// 2. DISCONNECTED HELPER TABLES (For Symptom Prevalence & Co-occurrence Matrix)
+//    Kept disconnected so they have zero side effects on Pages 1, 2, 3, and 5.
+// ----------------------------------------------------------------------------
+
+Dim_Symptom =
+DATATABLE(
+    "SymptomKey", INTEGER,
+    "SymptomName", STRING,
+    "ShortName", STRING,
+    {
+        { 1, "Frequent Urination", "Freq. Urination" },
+        { 2, "Excessive Thirst", "Excessive Thirst" },
+        { 3, "Tingling Hands/Feet", "Tingling Hands/Feet" },
+        { 4, "Unexplained Weight Loss", "Weight Loss" },
+        { 5, "Slow-Healing Sores", "Slow-Healing Sores" },
+        { 6, "Blurred Vision", "Blurred Vision" }
+    }
+)
+
+Dim_Symptom_Col =
+DATATABLE(
+    "ColKey", INTEGER,
+    "ColSymptom", STRING,
+    {
+        { 1, "Freq. Urination" },
+        { 2, "Excessive Thirst" },
+        { 3, "Tingling" },
+        { 4, "Weight Loss" },
+        { 5, "Slow Healing" },
+        { 6, "Blurred Vision" }
+    }
+)
+
+Page4_Measures =
+DATATABLE("MeasureAnchor", INTEGER, { { 1 } })
+
+// ----------------------------------------------------------------------------
+// 3. CORE REQUIRED DAX MEASURES (Stored in 'Page4_Measures')
+// ----------------------------------------------------------------------------
+
+Total Patients =
+COUNTROWS('diabetes_cleaned')
+
+Patients With Symptoms =
+CALCULATE(
+    COUNTROWS('diabetes_cleaned'),
+    'diabetes_cleaned'[Symptom_Count] >= 1
+)
+
+Patients With Symptoms % =
+DIVIDE([Patients With Symptoms], [Total Patients])
+
+Average Symptom Count =
+AVERAGE('diabetes_cleaned'[Symptom_Count])
+
+Average Quality of Life =
+AVERAGE('diabetes_cleaned'[QualityOfLifeScore])
+
+Average Fatigue =
+AVERAGE('diabetes_cleaned'[FatigueLevels])
+
+Symptom Patient Count =
+VAR k = SELECTEDVALUE('Dim_Symptom'[SymptomKey])
+RETURN
+SWITCH(
+    k,
+    1, CALCULATE(COUNTROWS('diabetes_cleaned'), 'diabetes_cleaned'[FrequentUrination] = 1),
+    2, CALCULATE(COUNTROWS('diabetes_cleaned'), 'diabetes_cleaned'[ExcessiveThirst] = 1),
+    3, CALCULATE(COUNTROWS('diabetes_cleaned'), 'diabetes_cleaned'[TinglingHandsFeet] = 1),
+    4, CALCULATE(COUNTROWS('diabetes_cleaned'), 'diabetes_cleaned'[UnexplainedWeightLoss] = 1),
+    5, CALCULATE(COUNTROWS('diabetes_cleaned'), 'diabetes_cleaned'[SlowHealingSores] = 1),
+    6, CALCULATE(COUNTROWS('diabetes_cleaned'), 'diabetes_cleaned'[BlurredVision] = 1),
+    BLANK()
+)
+
+Overall Symptom Prevalence =
+DIVIDE([Symptom Patient Count], [Total Patients])
+
+Symptom Prevalence by Diagnosis =
+VAR GroupPatients =
+    CALCULATE(
+        COUNTROWS('diabetes_cleaned'),
+        KEEPFILTERS(VALUES('diabetes_cleaned'[Diagnosis_Display]))
+    )
+RETURN
+DIVIDE([Symptom Patient Count], GroupPatients)
+
+// ----------------------------------------------------------------------------
+// 4. SYMPTOM CO-OCCURRENCE MEASURES (Visualization 3 — 6x6 Matrix)
+//    Off-diagonal cells evaluate patients reporting BOTH symptoms.
+//    Diagonal (r = c) returns BLANK() so conditional color formatting scales
+//    purely across genuine two-symptom co-occurrence pairs.
+// ----------------------------------------------------------------------------
+
+Symptom Co-occurrence Count =
+VAR r = SELECTEDVALUE('Dim_Symptom'[SymptomKey])
+VAR c = SELECTEDVALUE('Dim_Symptom_Col'[ColKey])
+RETURN
+IF(
+    ISBLANK(r) || ISBLANK(c) || r = c,
+    BLANK(),
+    COUNTROWS(
+        FILTER(
+            'diabetes_cleaned',
+            SWITCH(r,
+                1, 'diabetes_cleaned'[FrequentUrination],
+                2, 'diabetes_cleaned'[ExcessiveThirst],
+                3, 'diabetes_cleaned'[TinglingHandsFeet],
+                4, 'diabetes_cleaned'[UnexplainedWeightLoss],
+                5, 'diabetes_cleaned'[SlowHealingSores],
+                6, 'diabetes_cleaned'[BlurredVision],
+                0
+            ) = 1
+            &&
+            SWITCH(c,
+                1, 'diabetes_cleaned'[FrequentUrination],
+                2, 'diabetes_cleaned'[ExcessiveThirst],
+                3, 'diabetes_cleaned'[TinglingHandsFeet],
+                4, 'diabetes_cleaned'[UnexplainedWeightLoss],
+                5, 'diabetes_cleaned'[SlowHealingSores],
+                6, 'diabetes_cleaned'[BlurredVision],
+                0
+            ) = 1
+        )
+    )
+)
+
+Symptom Co-occurrence % =
+DIVIDE([Symptom Co-occurrence Count], [Total Patients])
+
+// ----------------------------------------------------------------------------
+// 5. FIVE-NUMBER SUMMARY / BOX-PLOT QUARTILE MEASURES (Visualizations 5 & 6A)
+// ----------------------------------------------------------------------------
+
+QoL Min = MIN('diabetes_cleaned'[QualityOfLifeScore])
+QoL Q1 = PERCENTILE.INC('diabetes_cleaned'[QualityOfLifeScore], 0.25)
+QoL Median = MEDIAN('diabetes_cleaned'[QualityOfLifeScore])
+QoL Q3 = PERCENTILE.INC('diabetes_cleaned'[QualityOfLifeScore], 0.75)
+QoL Max = MAX('diabetes_cleaned'[QualityOfLifeScore])
+QoL IQR = [QoL Q3] - [QoL Q1]
+QoL Box Lower (Q1 to Median) = [QoL Median] - [QoL Q1]
+QoL Box Upper (Median to Q3) = [QoL Q3] - [QoL Median]
+
+Fatigue Min = MIN('diabetes_cleaned'[FatigueLevels])
+Fatigue Q1 = PERCENTILE.INC('diabetes_cleaned'[FatigueLevels], 0.25)
+Fatigue Median = MEDIAN('diabetes_cleaned'[FatigueLevels])
+Fatigue Q3 = PERCENTILE.INC('diabetes_cleaned'[FatigueLevels], 0.75)
+Fatigue Max = MAX('diabetes_cleaned'[FatigueLevels])
+Fatigue IQR = [Fatigue Q3] - [Fatigue Q1]
+Fatigue Box Lower (Q1 to Median) = [Fatigue Median] - [Fatigue Q1]
+Fatigue Box Upper (Median to Q3) = [Fatigue Q3] - [Fatigue Median]
+
+// ----------------------------------------------------------------------------
+// 6. DYNAMIC SAMPLE-SIZE & KPI SUBTITLE MEASURES
+// ----------------------------------------------------------------------------
+
+KPI Total Subtitle =
+"Non-diabetes: " & FORMAT(CALCULATE([Total Patients], 'diabetes_cleaned'[Diagnosis] = 0), "#,0") &
+" | Diabetes: " & FORMAT(CALCULATE([Total Patients], 'diabetes_cleaned'[Diagnosis] = 1), "#,0")
+
+KPI Symptoms Subtitle =
+FORMAT([Patients With Symptoms], "#,0") & " of " & FORMAT([Total Patients], "#,0") & " patients"
+
+QoL Sample Sizes Subtitle =
+"Group n — 0: " & FORMAT(CALCULATE([Total Patients], 'diabetes_cleaned'[Symptom_Count] = 0), "#,0") &
+" | 1: " & FORMAT(CALCULATE([Total Patients], 'diabetes_cleaned'[Symptom_Count] = 1), "#,0") &
+" | 2: " & FORMAT(CALCULATE([Total Patients], 'diabetes_cleaned'[Symptom_Count] = 2), "#,0") &
+" | 3+: " & FORMAT(CALCULATE([Total Patients], 'diabetes_cleaned'[Symptom_Count] >= 3), "#,0")
+
+Fatigue Sample Sizes Subtitle =
+"Group n — Non-diabetes: " & FORMAT(CALCULATE([Total Patients], 'diabetes_cleaned'[Diagnosis] = 0), "#,0") &
+" | Diabetes: " & FORMAT(CALCULATE([Total Patients], 'diabetes_cleaned'[Diagnosis] = 1), "#,0")

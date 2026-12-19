@@ -1,0 +1,196 @@
+{
+    "name":  "4a52f996f65b6ae1d1fc",
+    "displayOption":  "FitToPage",
+    "width":  1920,
+    "objects":  {
+                    "background":  [
+                                       {
+                                           "properties":  {
+                                                              "transparency":  {
+                                                                                   "expr":  {
+                                                                                                "Literal":  {
+                                                                                                                "Value":  "0D"
+                                                                                                            }
+                                                                                            }
+                                                                               },
+                                                              "color":  {
+                                                                            "solid":  {
+                                                                                          "color":  {
+                                                                                                        "expr":  {
+                                                                                                                     "Literal":  {
+                                                                                                                                     "Value":  "\u0027#F3F6FA\u0027"
+                                                                                                                                 }
+                                                                                                                 }
+                                                                                                    }
+                                                                                      }
+                                                                        }
+                                                          }
+                                       }
+                                   ]
+                },
+    "height":  1080,
+    "displayName":  "Overview",
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+    "visualInteractions":  [
+                               {
+                                   "target":  "p1cht02gendonut02",
+                                   "source":  "p1cht01ageline001",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1cht03bmibar0004",
+                                   "source":  "p1cht01ageline001",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1cht04educol0005",
+                                   "source":  "p1cht01ageline001",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1cht02center0003",
+                                   "source":  "p1cht01ageline001",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1kpi01total00014",
+                                   "source":  "p1cht01ageline001",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1kpi02diagn00015",
+                                   "source":  "p1cht01ageline001",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1kpi03rate000016",
+                                   "source":  "p1cht01ageline001",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1kpi04age0000017",
+                                   "source":  "p1cht01ageline001",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1cht01ageline001",
+                                   "source":  "p1cht02gendonut02",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1cht03bmibar0004",
+                                   "source":  "p1cht02gendonut02",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1cht04educol0005",
+                                   "source":  "p1cht02gendonut02",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1cht02center0003",
+                                   "source":  "p1cht02gendonut02",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1kpi01total00014",
+                                   "source":  "p1cht02gendonut02",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1kpi02diagn00015",
+                                   "source":  "p1cht02gendonut02",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1kpi03rate000016",
+                                   "source":  "p1cht02gendonut02",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1kpi04age0000017",
+                                   "source":  "p1cht02gendonut02",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1cht01ageline001",
+                                   "source":  "p1cht03bmibar0004",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1cht02gendonut02",
+                                   "source":  "p1cht03bmibar0004",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1cht04educol0005",
+                                   "source":  "p1cht03bmibar0004",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1cht02center0003",
+                                   "source":  "p1cht03bmibar0004",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1kpi01total00014",
+                                   "source":  "p1cht03bmibar0004",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1kpi02diagn00015",
+                                   "source":  "p1cht03bmibar0004",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1kpi03rate000016",
+                                   "source":  "p1cht03bmibar0004",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1kpi04age0000017",
+                                   "source":  "p1cht03bmibar0004",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1cht01ageline001",
+                                   "source":  "p1cht04educol0005",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1cht02gendonut02",
+                                   "source":  "p1cht04educol0005",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1cht03bmibar0004",
+                                   "source":  "p1cht04educol0005",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1cht02center0003",
+                                   "source":  "p1cht04educol0005",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1kpi01total00014",
+                                   "source":  "p1cht04educol0005",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1kpi02diagn00015",
+                                   "source":  "p1cht04educol0005",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1kpi03rate000016",
+                                   "source":  "p1cht04educol0005",
+                                   "type":  "DataFilter"
+                               },
+                               {
+                                   "target":  "p1kpi04age0000017",
+                                   "source":  "p1cht04educol0005",
+                                   "type":  "DataFilter"
+                               }
+                           ]
+}

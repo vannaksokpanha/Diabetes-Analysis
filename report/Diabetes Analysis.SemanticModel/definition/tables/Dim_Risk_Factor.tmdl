@@ -1,0 +1,42 @@
+table Dim_Risk_Factor
+	lineageTag: 5e2a8c10-7b31-4f99-d501-000000000001
+
+	column FactorKey
+		isHidden
+		formatString: 0
+		lineageTag: 5e2a8c10-7b31-4f99-d501-000000000002
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FactorKey]
+
+		annotation SummarizationSetBy = Automatic
+
+	column FactorName
+		lineageTag: 5e2a8c10-7b31-4f99-d501-000000000003
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [FactorName]
+		sortByColumn: FactorKey
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Risk_Factor = calculated
+		mode: import
+		source =
+				DATATABLE(
+					"FactorKey", INTEGER,
+					"FactorName", STRING,
+					{
+						{ 1, "Blood sugar >= 126" },
+						{ 2, "HbA1c >= 6.5%" },
+						{ 3, "2+ symptoms" },
+						{ 4, "High BP" },
+						{ 5, "Smoker" },
+						{ 6, "Family history" },
+						{ 7, "Obese" },
+						{ 8, "Age 65+" },
+						{ 9, "Past prediabetes" }
+					}
+				)
+
+	annotation PBI_Id = 5e2a8c107b314f99d501000000000004

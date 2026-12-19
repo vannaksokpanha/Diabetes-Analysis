@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Diabetes Analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1a0773d0-7ae8-4aaf-8aef-4e5ce10c800b"
+  }
+}

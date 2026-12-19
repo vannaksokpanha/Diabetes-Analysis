@@ -1,0 +1,45 @@
+table Page3_Measures
+	lineageTag: 3a7c9e10-4b21-4d88-b301-000000000001
+
+	measure 'P3 Average BMI' = AVERAGE('diabetes_cleaned'[BMI])
+		formatString: 0.00
+		lineageTag: 3a7c9e10-4b21-4d88-b301-000000000002
+
+	measure 'P3 Smoking Rate' = AVERAGE('diabetes_cleaned'[Smoking])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 3a7c9e10-4b21-4d88-b301-000000000003
+
+	measure 'P3 Physical Activity' = AVERAGE('diabetes_cleaned'[PhysicalActivity])
+		formatString: 0.00
+		lineageTag: 3a7c9e10-4b21-4d88-b301-000000000004
+
+	measure 'P3 Avg Alcohol Use' = AVERAGE('diabetes_cleaned'[AlcoholConsumption])
+		formatString: 0.0
+		lineageTag: 3a7c9e10-4b21-4d88-b301-000000000005
+
+	measure 'P3 Avg Sleep Quality' = AVERAGE('diabetes_cleaned'[SleepQuality])
+		formatString: 0.0
+		lineageTag: 3a7c9e10-4b21-4d88-b301-000000000006
+
+	measure 'P3 Avg Diet Quality' = AVERAGE('diabetes_cleaned'[DietQuality])
+		formatString: 0.0
+		lineageTag: 3a7c9e10-4b21-4d88-b301-000000000007
+
+	measure 'P3 Avg Activity Score' = AVERAGE('diabetes_cleaned'[PhysicalActivity])
+		formatString: 0.0
+		lineageTag: 3a7c9e10-4b21-4d88-b301-000000000008
+
+	column Value
+		isHidden
+		lineageTag: 3a7c9e10-4b21-4d88-b301-000000000009
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Value]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Page3_Measures = calculated
+		mode: import
+		source = { "Page 3" }
+
+	annotation PBI_Id = 3a7c9e104b214d88b301000000000010

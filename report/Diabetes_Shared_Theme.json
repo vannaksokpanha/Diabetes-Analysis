@@ -1,0 +1,99 @@
+{
+    "visualStyles":  {
+                         "page":  {
+                                      "*":  {
+                                                "background":  [
+                                                                   {
+                                                                       "transparency":  0,
+                                                                       "color":  {
+                                                                                     "solid":  {
+                                                                                                   "color":  "#F3F6FA"
+                                                                                               }
+                                                                                 }
+                                                                   }
+                                                               ],
+                                                "outspace":  [
+                                                                 {
+                                                                     "color":  {
+                                                                                   "solid":  {
+                                                                                                 "color":  "#F3F6FA"
+                                                                                             }
+                                                                               }
+                                                                 }
+                                                             ]
+                                            }
+                                  },
+                         "*":  {
+                                   "*":  {
+                                             "background":  [
+                                                                {
+                                                                    "color":  {
+                                                                                  "solid":  {
+                                                                                                "color":  "#FFFFFF"
+                                                                                            }
+                                                                              },
+                                                                    "transparency":  0,
+                                                                    "show":  true
+                                                                }
+                                                            ],
+                                             "border":  [
+                                                            {
+                                                                "radius":  10,
+                                                                "color":  {
+                                                                              "solid":  {
+                                                                                            "color":  "#DCE4EE"
+                                                                                        }
+                                                                          },
+                                                                "show":  true
+                                                            }
+                                                        ]
+                                         }
+                               }
+                     },
+    "good":  "#245B86",
+    "bad":  "#D64545",
+    "foreground":  "#142B49",
+    "maximum":  "#142B49",
+    "dataColors":  [
+                       "#245B86",
+                       "#D64545",
+                       "#142B49",
+                       "#3B82B6",
+                       "#7B93AB",
+                       "#E87A7A",
+                       "#1E466E",
+                       "#94A3B8",
+                       "#5B9BD5",
+                       "#B83232",
+                       "#475569",
+                       "#CBD5E1"
+                   ],
+    "name":  "CADT Diabetes Healthcare Analytics",
+    "center":  "#3B82B6",
+    "textClasses":  {
+                        "label":  {
+                                      "color":  "#334155",
+                                      "fontFace":  "Segoe UI",
+                                      "fontSize":  9
+                                  },
+                        "title":  {
+                                      "color":  "#142B49",
+                                      "fontFace":  "Segoe UI Semibold",
+                                      "fontSize":  11
+                                  },
+                        "callout":  {
+                                        "color":  "#142B49",
+                                        "fontFace":  "Segoe UI Semibold",
+                                        "fontSize":  22
+                                    },
+                        "header":  {
+                                       "color":  "#142B49",
+                                       "fontFace":  "Segoe UI Semibold",
+                                       "fontSize":  10
+                                   }
+                    },
+    "neutral":  "#64748B",
+    "background":  "#FFFFFF",
+    "tableAccent":  "#245B86",
+    "minimum":  "#F1F5F9"
+}

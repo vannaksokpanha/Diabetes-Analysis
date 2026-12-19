@@ -1,0 +1,135 @@
+table Page4_Measures
+	lineageTag: 3f6d2327-34b4-4548-bbad-cda763dd71b1
+
+	measure 'Total Patients' = COUNTROWS('diabetes_cleaned')
+		formatString: #,0
+		lineageTag: 96039946-2ddf-4622-a466-41bcaf9d8571
+
+	measure 'Patients With Symptoms' = CALCULATE(COUNTROWS('diabetes_cleaned'), 'diabetes_cleaned'[Symptom_Count] >= 1)
+		formatString: #,0
+		lineageTag: 007015b4-eaf7-4113-92e6-1a77717cb8b7
+
+	measure 'Patients With Symptoms %' = DIVIDE([Patients With Symptoms], [Total Patients])
+		formatString: 0.0%
+		lineageTag: e6f766e3-4913-4099-942c-13bcfb17cff2
+
+	measure 'Average Symptom Count' = AVERAGE('diabetes_cleaned'[Symptom_Count])
+		formatString: 0.00
+		lineageTag: 7b4992d8-09ae-42d1-8743-3f7564793f69
+
+	measure 'Average Quality of Life' = AVERAGE('diabetes_cleaned'[QualityOfLifeScore])
+		formatString: 0.00
+		lineageTag: 79628d19-93aa-44db-a4bd-f8f62e44a419
+
+	measure 'Average Fatigue' = AVERAGE('diabetes_cleaned'[FatigueLevels])
+		formatString: 0.00
+		lineageTag: 4d549229-e7f1-45ab-9dee-f2ac305a2f52
+
+	measure 'Symptom Patient Count' = VAR k = SELECTEDVALUE('Dim_Symptom'[SymptomKey]) RETURN SWITCH(k, 1, CALCULATE(COUNTROWS('diabetes_cleaned'), 'diabetes_cleaned'[FrequentUrination] = 1), 2, CALCULATE(COUNTROWS('diabetes_cleaned'), 'diabetes_cleaned'[ExcessiveThirst] = 1), 3, CALCULATE(COUNTROWS('diabetes_cleaned'), 'diabetes_cleaned'[TinglingHandsFeet] = 1), 4, CALCULATE(COUNTROWS('diabetes_cleaned'), 'diabetes_cleaned'[UnexplainedWeightLoss] = 1), 5, CALCULATE(COUNTROWS('diabetes_cleaned'), 'diabetes_cleaned'[SlowHealingSores] = 1), 6, CALCULATE(COUNTROWS('diabetes_cleaned'), 'diabetes_cleaned'[BlurredVision] = 1), BLANK())
+		formatString: #,0
+		lineageTag: 6a15c5b9-c264-4d74-bca3-ceca7cc67bac
+
+	measure 'Overall Symptom Prevalence' = DIVIDE([Symptom Patient Count], [Total Patients])
+		formatString: 0.0%
+		lineageTag: 9fc9662b-8c91-4d60-b054-9af393226d91
+
+	measure 'Symptom Prevalence by Diagnosis' = VAR GroupPatients = CALCULATE(COUNTROWS('diabetes_cleaned'), KEEPFILTERS(VALUES('diabetes_cleaned'[Diagnosis_Display]))) RETURN DIVIDE([Symptom Patient Count], GroupPatients)
+		formatString: 0.0%
+		lineageTag: c0456e51-5bb2-4b4e-91bf-3f565ab165d0
+
+	measure 'Symptom Co-occurrence Count' = VAR r = SELECTEDVALUE('Dim_Symptom'[SymptomKey]) VAR c = SELECTEDVALUE('Dim_Symptom_Col'[ColKey]) RETURN IF(ISBLANK(r) || ISBLANK(c) || r = c, BLANK(), COUNTROWS(FILTER('diabetes_cleaned', SWITCH(r, 1, 'diabetes_cleaned'[FrequentUrination], 2, 'diabetes_cleaned'[ExcessiveThirst], 3, 'diabetes_cleaned'[TinglingHandsFeet], 4, 'diabetes_cleaned'[UnexplainedWeightLoss], 5, 'diabetes_cleaned'[SlowHealingSores], 6, 'diabetes_cleaned'[BlurredVision], 0) = 1 && SWITCH(c, 1, 'diabetes_cleaned'[FrequentUrination], 2, 'diabetes_cleaned'[ExcessiveThirst], 3, 'diabetes_cleaned'[TinglingHandsFeet], 4, 'diabetes_cleaned'[UnexplainedWeightLoss], 5, 'diabetes_cleaned'[SlowHealingSores], 6, 'diabetes_cleaned'[BlurredVision], 0) = 1)))
+		formatString: #,0
+		lineageTag: bdc1f46e-bfeb-4a96-b3ca-526ee45c1c2c
+
+	measure 'Symptom Co-occurrence %' = DIVIDE([Symptom Co-occurrence Count], [Total Patients])
+		formatString: 0.0%
+		lineageTag: 519cb190-ed72-4ad0-a8bf-16cb1c366679
+
+	measure 'QoL Min' = MIN('diabetes_cleaned'[QualityOfLifeScore])
+		formatString: 0.00
+		lineageTag: c0b0a7a4-4c49-4a2b-aad1-7ec09a367818
+
+	measure 'QoL Q1' = PERCENTILE.INC('diabetes_cleaned'[QualityOfLifeScore], 0.25)
+		formatString: 0.00
+		lineageTag: a738720e-51be-4c68-8018-86a9007e12e1
+
+	measure 'QoL Median' = MEDIAN('diabetes_cleaned'[QualityOfLifeScore])
+		formatString: 0.00
+		lineageTag: 0c30432b-7e9a-4c6d-96af-feea3bc35cef
+
+	measure 'QoL Q3' = PERCENTILE.INC('diabetes_cleaned'[QualityOfLifeScore], 0.75)
+		formatString: 0.00
+		lineageTag: cc43d99a-a158-4134-8d34-8c4406b109f3
+
+	measure 'QoL Max' = MAX('diabetes_cleaned'[QualityOfLifeScore])
+		formatString: 0.00
+		lineageTag: 19882280-8f81-41c2-9557-9fb66daff7c9
+
+	measure 'QoL IQR' = [QoL Q3] - [QoL Q1]
+		formatString: 0.00
+		lineageTag: 135c9fce-22fb-4c67-ac24-e032df4bf3a1
+
+	measure 'QoL Box Lower (Q1 to Median)' = [QoL Median] - [QoL Q1]
+		formatString: 0.00
+		lineageTag: a8b668ad-757d-4ea6-8ec3-40f313e47cc5
+
+	measure 'QoL Box Upper (Median to Q3)' = [QoL Q3] - [QoL Median]
+		formatString: 0.00
+		lineageTag: 11725d23-7eb7-42d5-810d-ee839431956b
+
+	measure 'Fatigue Min' = MIN('diabetes_cleaned'[FatigueLevels])
+		formatString: 0.00
+		lineageTag: df48fe4f-09fd-4831-8df8-300375b5bb40
+
+	measure 'Fatigue Q1' = PERCENTILE.INC('diabetes_cleaned'[FatigueLevels], 0.25)
+		formatString: 0.00
+		lineageTag: 252ae514-7964-42cd-8f2c-f522e9ed7f4a
+
+	measure 'Fatigue Median' = MEDIAN('diabetes_cleaned'[FatigueLevels])
+		formatString: 0.00
+		lineageTag: c11a2673-2f72-4915-b9e4-81941e6b18cf
+
+	measure 'Fatigue Q3' = PERCENTILE.INC('diabetes_cleaned'[FatigueLevels], 0.75)
+		formatString: 0.00
+		lineageTag: 8c98a723-a26a-4b2f-a15a-899f1cb895c9
+
+	measure 'Fatigue Max' = MAX('diabetes_cleaned'[FatigueLevels])
+		formatString: 0.00
+		lineageTag: c4869a84-4bcb-49fb-9559-1aa5f8ccff4f
+
+	measure 'Fatigue IQR' = [Fatigue Q3] - [Fatigue Q1]
+		formatString: 0.00
+		lineageTag: 40fb5197-360e-4af9-bea4-f37b6ba8d647
+
+	measure 'Fatigue Box Lower (Q1 to Median)' = [Fatigue Median] - [Fatigue Q1]
+		formatString: 0.00
+		lineageTag: 4a603256-ce2a-45b4-be37-bd68013dcab5
+
+	measure 'Fatigue Box Upper (Median to Q3)' = [Fatigue Q3] - [Fatigue Median]
+		formatString: 0.00
+		lineageTag: 8851f020-6b70-4928-b00d-68f9578e7690
+
+	measure 'KPI Total Subtitle' = "Non-diabetes: " & FORMAT(CALCULATE([Total Patients], 'diabetes_cleaned'[Diagnosis] = 0), "#,0") & " | Diabetes: " & FORMAT(CALCULATE([Total Patients], 'diabetes_cleaned'[Diagnosis] = 1), "#,0")
+		lineageTag: 9e85bea4-42ee-40c0-8722-7ff25fd079c7
+
+	measure 'KPI Symptoms Subtitle' = FORMAT([Patients With Symptoms], "#,0") & " of " & FORMAT([Total Patients], "#,0") & " patients"
+		lineageTag: f1efd2ad-327b-4065-8dd9-b6aa002410f5
+
+	measure 'QoL Sample Sizes Subtitle' = "Group n — 0: " & FORMAT(CALCULATE([Total Patients], 'diabetes_cleaned'[Symptom_Count] = 0), "#,0") & " | 1: " & FORMAT(CALCULATE([Total Patients], 'diabetes_cleaned'[Symptom_Count] = 1), "#,0") & " | 2: " & FORMAT(CALCULATE([Total Patients], 'diabetes_cleaned'[Symptom_Count] = 2), "#,0") & " | 3+: " & FORMAT(CALCULATE([Total Patients], 'diabetes_cleaned'[Symptom_Count] >= 3), "#,0")
+		lineageTag: 4d0c5669-4004-428c-9228-18daa56a55ee
+
+	measure 'Fatigue Sample Sizes Subtitle' = "Group n — Non-diabetes: " & FORMAT(CALCULATE([Total Patients], 'diabetes_cleaned'[Diagnosis] = 0), "#,0") & " | Diabetes: " & FORMAT(CALCULATE([Total Patients], 'diabetes_cleaned'[Diagnosis] = 1), "#,0")
+		lineageTag: 0965a93e-e6e3-496a-a397-87d27f80cd5e
+
+	column MeasureAnchor
+		isHidden
+		formatString: 0
+		lineageTag: 72284359-2306-408b-b2b4-292d87527a70
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MeasureAnchor]
+
+	partition Page4_Measures = calculated
+		mode: import
+		source = DATATABLE("MeasureAnchor", INTEGER, { { 1 } })
+
